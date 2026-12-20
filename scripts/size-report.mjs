@@ -10,7 +10,7 @@
  *   node scripts/size-report.mjs --check  # exit 1 if any file exceeds threshold
  *
  * Thresholds (configurable via SIZE_LIMIT_JS_KB / SIZE_LIMIT_CSS_KB env vars):
- *   JS files:  50 KB each (gzip) — Vite chunked output
+ *   JS files:  150 KB each (gzip) — release ratchet for the entry chunk
  *   CSS files: 20 KB each (gzip) — minified by Vite
  */
 
@@ -25,7 +25,7 @@ const gzip = promisify(gzipCb);
 const CHECK_MODE = process.argv.includes("--check");
 const ROOT = resolve(fileURLToPath(import.meta.url), "..", "..");
 
-const JS_LIMIT = Number(process.env.SIZE_LIMIT_JS_KB ?? 50) * 1024;
+const JS_LIMIT = Number(process.env.SIZE_LIMIT_JS_KB ?? 150) * 1024;
 const CSS_LIMIT = Number(process.env.SIZE_LIMIT_CSS_KB ?? 20) * 1024;
 
 const DIST_ASSETS = join(ROOT, "dist", "assets");

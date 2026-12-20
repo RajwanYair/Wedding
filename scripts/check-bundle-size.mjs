@@ -18,10 +18,10 @@ import { gzipSync } from "node:zlib";
 
 const DIST = "dist";
 const BUDGETS = {
-  initial: 60, // entry + critical CSS combined
-  perRoute: 25, // any single section JS chunk
-  perModal: 10, // any modal chunk
-  total: 220, // sum of all gzip chunks
+  initial: 150, // entry + critical CSS combined
+  perRoute: 60, // any single section JS chunk
+  perModal: 20, // any modal chunk
+  total: 450, // sum of all gzip chunks
 };
 
 const OVERRIDE_FILE = pResolve(

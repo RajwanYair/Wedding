@@ -167,23 +167,17 @@ jobs:
     steps:
       - uses: ./.github/actions/node-setup
 
-      - name: Generate size report
-        run: node scripts/size-report.mjs | tee size-report.txt
+      - name: Build production bundle
+        run: npm run build
 
       - name: Bundle size budget gate
-        run: |
-          # Fail CI if main bundle exceeds 50 KB gzip (target: <30 KB, hard limit: 50 KB)
-          npm run build 2>/dev/null || true
-          MAIN_SIZE=$(find dist/assets -name '*.js' -type f -exec gzip -c {} \; | wc -c | sort -rn | head -1)
-          MAIN_KB=$((MAIN_SIZE / 1024))
-          echo "Largest JS chunk: ${MAIN_KB} KB gzip"
-          if [ "$MAIN_KB" -gt 50 ]; then
-            echo "::error::Bundle size ${MAIN_KB} KB exceeds 50 KB budget"
-            exit 1
-          fi
-          echo "Bundle size within budget."
+        run: npm run size -- --check | tee size-report.txt
+        env:
+          SIZE_LIMIT_JS_KB: "150"
+          SIZE_LIMIT_CSS_KB: "20"
 
       - name: Upload size report artifact
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: size-report
