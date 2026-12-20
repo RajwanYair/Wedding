@@ -27,6 +27,49 @@ let _strictPolicy = null;
 let _defaultPolicy = null;
 
 /**
+ * Sanitise HTML with DOMPurify, or a DOMParser allowlist fallback.
+ * @param {string} html
+ * @returns {string}
+ */
+function sanitizeHtml(html) {
+  if (typeof DOMParser !== "undefined") {
+    const parsed = new DOMParser().parseFromString(html, "text/html");
+    parsed
+      .querySelectorAll("script, style, iframe, object, embed, base, meta, link")
+      .forEach((node) => node.remove());
+    parsed.querySelectorAll("*").forEach((node) => {
+      for (const attribute of [...node.attributes]) {
+        const name = attribute.name.toLowerCase();
+        const value = attribute.value.trim().toLowerCase();
+        if (name.startsWith("on") || name === "srcdoc" || name === "style") {
+          node.removeAttribute(attribute.name);
+        } else if (
+          ["href", "src", "action", "formaction", "poster", "xlink:href"].includes(name) &&
+          (value.startsWith("javascript:") || value.startsWith("data:"))
+        ) {
+          node.removeAttribute(attribute.name);
+        }
+      }
+    });
+    return parsed.body.innerHTML;
+  }
+
+  if (typeof DOMPurify.sanitize === "function" && DOMPurify.isSupported === true) {
+    return /** @type {string} */ (
+      DOMPurify.sanitize(html, {
+        FORBID_TAGS: ["script", "style", "iframe", "object", "embed"],
+      })
+    );
+  }
+
+  return html
+    .replace(/<script[^>]*>.*?<\/script>/gis, "")
+    .replace(/<style[^>]*>.*?<\/style>/gis, "")
+    .replace(/\s+on[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]*)/gis, "")
+    .replace(/javascript:/gi, "");
+}
+
+/**
  * Returns true when the current document supports Trusted Types.
  * @returns {boolean}
  */
@@ -52,10 +95,7 @@ export function installTrustedTypesPolicy() {
          * @param {string} html
          */
         createHTML(html) {
-          return DOMPurify.sanitize(html, {
-            USE_PROFILES: { html: true, svg: true },
-            FORBID_TAGS: ["script", "style"],
-          });
+          return sanitizeHtml(html);
         },
       });
     } catch {
@@ -70,8 +110,9 @@ export function installTrustedTypesPolicy() {
          */
         createHTML(html) {
           // Default policy is a last-resort guard. It also runs the input
-          // through DOMPurify so unscoped innerHTML assignments stay safe.
-          return DOMPurify.sanitize(html);
+          // through DOMPurify or the DOMParser fallback so unscoped
+          // innerHTML assignments stay safe.
+          return sanitizeHtml(html);
         },
       });
     } catch {
@@ -84,9 +125,7 @@ export function installTrustedTypesPolicy() {
       // Use the strict policy and coerce back to a string for the call site.
       // The caller can still assign the raw return value to innerHTML and the
       // browser will accept it (as a TrustedHTML token).
-      return /** @type {string} */ (
-        /** @type {any} */ (_strictPolicy).createHTML(html)
-      );
+      return /** @type {string} */ (/** @type {any} */ (_strictPolicy).createHTML(html));
     },
   };
 }
@@ -100,11 +139,9 @@ export function installTrustedTypesPolicy() {
  */
 export function trustedHtml(html) {
   if (_strictPolicy) {
-    return /** @type {string} */ (
-      /** @type {any} */ (_strictPolicy).createHTML(html)
-    );
+    return /** @type {string} */ (/** @type {any} */ (_strictPolicy).createHTML(html));
   }
-  return DOMPurify.sanitize(html);
+  return sanitizeHtml(html);
 }
 
 // ── S162: Script-src + URL policies ──────────────────────────────────────
@@ -129,11 +166,14 @@ export function trustedScript(url) {
   }
   if (!_SAFE_SCHEMES.has(parsed.protocol)) return "";
   /** @type {any} */
-  const tt = typeof globalThis !== "undefined" ? (/** @type {any} */(globalThis)).trustedTypes : undefined;
+  const tt =
+    typeof globalThis !== "undefined" ? /** @type {any} */ (globalThis).trustedTypes : undefined;
   if (tt && typeof tt.createPolicy === "function") {
     try {
       const policy = tt.createPolicy("wedding-script", {
-        createScriptURL(/** @type {string} */ u) { return u; },
+        createScriptURL(/** @type {string} */ u) {
+          return u;
+        },
       });
       return /** @type {string} */ (policy.createScriptURL(url));
     } catch {

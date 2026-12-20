@@ -9,7 +9,10 @@ on:
 
 permissions:
   contents: write
-  id-token: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   release:
@@ -23,12 +26,51 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
 
       - name: Install dependencies
-        run: npm ci
+        run: npm ci --no-audit --no-fund
+
+      - name: Verify release tag version
+        shell: bash
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          PACKAGE_VERSION="$(node -p "require('./package.json').version")"
+          if [ "$TAG" != "v${PACKAGE_VERSION}" ]; then
+            echo "::error::Release tag ${TAG} does not match package.json version v${PACKAGE_VERSION}"
+            exit 1
+          fi
+
+      - name: Run release quality gates
+        run: |
+          npm run lint
+          npm run check:i18n
+          npm run check:i18n:icu
+          npm run check:i18n:icu:strict
+          npm run check:credentials
+          npm run check:canonical-facts
+          npm run audit:utils
+          npm run audit:a11y
+          npm test
+        env:
+          NODE_NO_WARNINGS: "1"
+
+      - name: Run release security gates
+        run: |
+          npm audit --audit-level=high
+          node scripts/security-scan.mjs
+          npm run check:credentials
+          node scripts/check-plaintext-secrets.mjs
 
       - name: Build production bundle
         run: npm run build
+
+      - name: Verify release artifacts
+        run: |
+          test -f dist/index.html
+          test -f dist/sw.js
+          test -f public/manifest.json
+          test -f public/wedding.json
 
       - name: Package dist
         run: |
@@ -73,4 +115,3 @@ jobs:
             public/sw.js
             public/manifest.json
             public/wedding.json
-

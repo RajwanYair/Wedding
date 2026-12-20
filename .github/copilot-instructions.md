@@ -6,7 +6,7 @@
 
 | Key            | Value                                                                                                                                                   |
 | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Version        | **v32.2.0**                                                                                                                                             |
+| Version        | **v32.2.1**                                                                                                                                             |
 | Stack          | HTML5 · vanilla CSS3 (`@layer` + nesting) · vanilla JS (ES2025, modules)                                                                                |
 | Runtime deps   | **4** — `@supabase/supabase-js`, `dompurify`, `valibot`, `@preact/signals-core`; devDeps: ESLint, Stylelint, HTMLHint, markdownlint, Vitest, Playwright |
 | Node modules   | Shared `../MyScripts/node_modules/` — run `npm install` from parent dir; CI uses its own `npm ci`                                                       |

@@ -594,7 +594,9 @@
     font-family: var(--font-mono, monospace);
     cursor: pointer;
     color: var(--color-primary, #a78bfa);
-    transition: background var(--transition-fast), border-color var(--transition-fast);
+    transition:
+      background var(--transition-fast),
+      border-color var(--transition-fast);
 
     &:hover {
       background: var(--color-primary, #a78bfa);
@@ -960,7 +962,9 @@
     border-radius: 50%;
     border: 2px solid transparent;
     cursor: pointer;
-    transition: transform 0.15s, border-color 0.15s;
+    transition:
+      transform 0.15s,
+      border-color 0.15s;
     outline-offset: 3px;
 
     &:hover {
@@ -976,12 +980,25 @@
     }
 
     /* Swatch colors (one per theme) */
-    &.theme-swatch--default        { background: #7c3aed; }
-    &.theme-swatch--rosegold       { background: #c9706a; }
-    &.theme-swatch--gold           { background: #b8860b; }
-    &.theme-swatch--emerald        { background: #065f46; }
-    &.theme-swatch--royal          { background: #1e3a8a; }
-    &.theme-swatch--high-contrast  { background: #000; border-color: #fff; }
+    &.theme-swatch--default {
+      background: #7c3aed;
+    }
+    &.theme-swatch--rosegold {
+      background: #c9706a;
+    }
+    &.theme-swatch--gold {
+      background: #b8860b;
+    }
+    &.theme-swatch--emerald {
+      background: #065f46;
+    }
+    &.theme-swatch--royal {
+      background: #1e3a8a;
+    }
+    &.theme-swatch--high-contrast {
+      background: #000;
+      border-color: #fff;
+    }
   }
 
   /* S429 — Multi-locale selector */
@@ -1001,7 +1018,9 @@
     font-size: 0.8rem;
     font-weight: 600;
     cursor: pointer;
-    transition: background var(--transition-fast), border-color var(--transition-fast);
+    transition:
+      background var(--transition-fast),
+      border-color var(--transition-fast);
 
     &:hover {
       background: var(--bg-card-hover);
@@ -1014,7 +1033,6 @@
       border-color: var(--accent);
     }
   }
-
 
   .guest-table th {
     cursor: pointer;
@@ -1662,9 +1680,17 @@
     }
   }
 
-  .registry-platform-icon { font-size: 1.4em; }
-  .registry-platform-label { flex: 1; font-weight: 600; }
-  .registry-platform-arrow { color: var(--accent); font-size: 1em; }
+  .registry-platform-icon {
+    font-size: 1.4em;
+  }
+  .registry-platform-label {
+    flex: 1;
+    font-weight: 600;
+  }
+  .registry-platform-arrow {
+    color: var(--accent);
+    font-size: 1em;
+  }
 
   .registry-platform-presets {
     display: flex;
@@ -1684,7 +1710,9 @@
     color: var(--text-primary);
     font-size: 0.8rem;
     cursor: pointer;
-    transition: background var(--transition-fast), border-color var(--transition-fast);
+    transition:
+      background var(--transition-fast),
+      border-color var(--transition-fast);
 
     &:hover {
       background: var(--bg-card-hover);
@@ -2948,28 +2976,70 @@
    * Each section gets its own slot name so the browser can animate
    * old→new pairs independently. Falls back to section-content above.
    */
-  #section-landing.active    { view-transition-name: vt-landing; }
-  #section-dashboard.active  { view-transition-name: vt-dashboard; }
-  #section-guests.active     { view-transition-name: vt-guests; }
-  #section-tables.active     { view-transition-name: vt-tables; }
-  #section-invitation.active { view-transition-name: vt-invitation; }
-  #section-whatsapp.active   { view-transition-name: vt-whatsapp; }
-  #section-rsvp.active       { view-transition-name: vt-rsvp; }
-  #section-budget.active     { view-transition-name: vt-budget; }
-  #section-analytics.active  { view-transition-name: vt-analytics; }
-  #section-timeline.active   { view-transition-name: vt-timeline; }
-  #section-gallery.active    { view-transition-name: vt-gallery; }
-  #section-checkin.active    { view-transition-name: vt-checkin; }
-  #section-settings.active   { view-transition-name: vt-settings; }
-  #section-changelog.active  { view-transition-name: vt-changelog; }
-  #section-vendors.active    { view-transition-name: vt-vendors; }
-  #section-expenses.active   { view-transition-name: vt-expenses; }
+  #section-landing.active {
+    view-transition-name: vt-landing;
+  }
+  #section-dashboard.active {
+    view-transition-name: vt-dashboard;
+  }
+  #section-guests.active {
+    view-transition-name: vt-guests;
+  }
+  #section-tables.active {
+    view-transition-name: vt-tables;
+  }
+  #section-invitation.active {
+    view-transition-name: vt-invitation;
+  }
+  #section-whatsapp.active {
+    view-transition-name: vt-whatsapp;
+  }
+  #section-rsvp.active {
+    view-transition-name: vt-rsvp;
+  }
+  #section-budget.active {
+    view-transition-name: vt-budget;
+  }
+  #section-analytics.active {
+    view-transition-name: vt-analytics;
+  }
+  #section-timeline.active {
+    view-transition-name: vt-timeline;
+  }
+  #section-gallery.active {
+    view-transition-name: vt-gallery;
+  }
+  #section-checkin.active {
+    view-transition-name: vt-checkin;
+  }
+  #section-settings.active {
+    view-transition-name: vt-settings;
+  }
+  #section-changelog.active {
+    view-transition-name: vt-changelog;
+  }
+  #section-vendors.active {
+    view-transition-name: vt-vendors;
+  }
+  #section-expenses.active {
+    view-transition-name: vt-expenses;
+  }
   /* S590: add view-transition names for newer sections */
-  #section-audit-log.active  { view-transition-name: vt-audit-log; }
-  #section-onboarding.active { view-transition-name: vt-onboarding; }
-  #section-run-of-show.active { view-transition-name: vt-run-of-show; }
-  #section-contact-form.active { view-transition-name: vt-contact-form; }
-  #section-website-builder.active { view-transition-name: vt-website-builder; }
+  #section-audit-log.active {
+    view-transition-name: vt-audit-log;
+  }
+  #section-onboarding.active {
+    view-transition-name: vt-onboarding;
+  }
+  #section-run-of-show.active {
+    view-transition-name: vt-run-of-show;
+  }
+  #section-contact-form.active {
+    view-transition-name: vt-contact-form;
+  }
+  #section-website-builder.active {
+    view-transition-name: vt-website-builder;
+  }
 
   @keyframes slide-in-from-right {
     from {
@@ -4020,11 +4090,7 @@
 
   @scope (#sec-invitation) {
     .invitation-preview {
-      background: linear-gradient(
-        135deg,
-        rgba(212, 165, 116, 0.08),
-        rgba(232, 160, 180, 0.05)
-      );
+      background: linear-gradient(135deg, rgba(212, 165, 116, 0.08), rgba(232, 160, 180, 0.05));
       border: 2px solid rgba(212, 165, 116, 0.2);
       border-radius: 20px;
       padding: 2rem;
@@ -4366,7 +4432,10 @@
       border: 2px solid var(--border);
       color: var(--color-text-muted, #888);
       font-weight: 700;
-      transition: background 0.2s, border-color 0.2s, color 0.2s;
+      transition:
+        background 0.2s,
+        border-color 0.2s,
+        color 0.2s;
 
       &.onboarding-step--active {
         background: var(--accent);
@@ -4729,10 +4798,22 @@
     margin-top: 0.25rem;
     cursor: help;
 
-    &.plugin-risk-badge--safe   { background: color-mix(in sRGB, #22c55e 15%, transparent); color: #16a34a; }
-    &.plugin-risk-badge--low    { background: color-mix(in sRGB, #eab308 15%, transparent); color: #ca8a04; }
-    &.plugin-risk-badge--medium { background: color-mix(in sRGB, #f97316 15%, transparent); color: #ea580c; }
-    &.plugin-risk-badge--high   { background: color-mix(in sRGB, #ef4444 15%, transparent); color: #dc2626; }
+    &.plugin-risk-badge--safe {
+      background: color-mix(in sRGB, #22c55e 15%, transparent);
+      color: #16a34a;
+    }
+    &.plugin-risk-badge--low {
+      background: color-mix(in sRGB, #eab308 15%, transparent);
+      color: #ca8a04;
+    }
+    &.plugin-risk-badge--medium {
+      background: color-mix(in sRGB, #f97316 15%, transparent);
+      color: #ea580c;
+    }
+    &.plugin-risk-badge--high {
+      background: color-mix(in sRGB, #ef4444 15%, transparent);
+      color: #dc2626;
+    }
   }
 
   .plugin-perm-danger {
@@ -5052,5 +5133,4 @@
       forced-color-adjust: none;
     }
   }
-
 } /* end @layer components */
