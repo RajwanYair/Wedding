@@ -85,7 +85,7 @@
   },
   "dependencies": {
     "@preact/signals-core": "^1.15.0",
-    "@supabase/supabase-js": "^2.120.0",
+    "@supabase/supabase-js": "^2.120.1",
     "dompurify": "^3.5.1",
     "valibot": "^1.6.0"
   }
